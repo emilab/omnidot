@@ -1,0 +1,77 @@
+openapi: 3.0.3
+info:
+  title: OMNIDOT Database v2 API
+  version: 1.0.0
+paths:
+  /categories:
+    get:
+      summary: List immutable categories
+      responses:
+        '200':
+          description: OK
+  /manufacturers:
+    get:
+      summary: Search manufacturers
+      parameters:
+        - in: query
+          name: search
+          schema: { type: string }
+      responses: { '200': { description: OK } }
+    post:
+      summary: Create manufacturer
+      responses: { '201': { description: Created } }
+  /asset-types:
+    get:
+      summary: List asset types
+      responses: { '200': { description: OK } }
+    post:
+      summary: Create asset type
+      responses: { '201': { description: Created } }
+  /asset-types/{id}:
+    get:
+      summary: Get asset type
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses: { '200': { description: OK }, '404': { description: Not found } }
+    patch:
+      summary: Patch asset type
+      responses: { '200': { description: Updated } }
+  /assets:
+    get:
+      summary: List assets
+      responses: { '200': { description: OK } }
+    post:
+      summary: Create asset
+      responses: { '201': { description: Created } }
+  /assets/{id}:
+    get:
+      summary: Get asset
+      responses: { '200': { description: OK }, '404': { description: Not found } }
+    patch:
+      summary: Patch asset
+      responses: { '200': { description: Updated } }
+  /import/assets-csv:
+    post:
+      summary: Import CSV template rows (upsert)
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Import report
+  /export/assets-csv:
+    get:
+      summary: Export CSV in OMNIDOT template format
+      responses:
+        '200':
+          description: CSV stream
